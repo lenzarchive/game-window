@@ -20,6 +20,10 @@ struct SDL_X11Cursor {
 SDL3GameWindow::SDL3GameWindow(const std::string& title, int width, int height, GraphicsApi api) : GameWindow(title, width, height, api), width(width), height(height), windowedWidth(width), windowedHeight(height) {
     SDL_SetHint(SDL_HINT_TOUCH_MOUSE_EVENTS, "0");
     SDL_SetHint(SDL_HINT_APP_NAME, "Minecraft");
+#ifdef _WIN32
+    if(api == GraphicsApi::OPENGL_ES2)
+        SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, "1");
+#endif
     if(api == GraphicsApi::OPENGL_ES2) {
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS, 0);
         SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
